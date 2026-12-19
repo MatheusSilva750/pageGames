@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061d22"><title>A Sétima Voz • Crônicas de Alexandria</title>
+<meta name="description" content="Na costa de Santos, em 2149, Lia recebe uma chamada de um bairro submerso. Uma novela visual interativa em seis capítulos e quatro finais.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2307252b' stroke='%23ffd489'/%3E%3Cpath d='M32 4 38 26 56 32 38 38 32 60 26 38 8 32 26 26Z' fill='%23ffcf7d'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box} :root{color-scheme:dark;--gold:#f3cb8c;--paper:#fff4da;--mist:#b9d7d3;--sea:#6ee3d5;--ink:#071d22;--line:#eebd7759;--edge:clamp(26px,4.3vw,95px);--serif:"Baskerville Old Face",Baskerville,"Times New Roman",serif;--ui:"Segoe UI",Arial,sans-serif}
+html,body{margin:0;min-height:100%;background:#05191e;color:var(--paper);font:16px/1.5 var(--ui)}
+body{min-height:100svh;display:flex;flex-direction:column;isolation:isolate}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:11px;transition:color .18s,background .18s,transform .18s,border-color .18s}button:disabled{opacity:.48;cursor:default}button:enabled:hover{color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sea);outline-offset:4px}button:active:enabled{transform:scale(.98)}svg{flex-shrink:0}h1,h2,h3,p{margin:0;font-weight:400}
+#stage,#veil,#fx,#still{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stage{z-index:-1;background:#041419;overflow:hidden}#still{object-fit:cover;object-position:68% 45%}#veil{background:linear-gradient(90deg,#02151c91,transparent 59%),linear-gradient(0deg,#02121ad6,transparent 26%,transparent 80%,#02101775)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,4vh,56px) var(--edge);position:relative;z-index:2}#brand{color:var(--gold);gap:12px;text-align:left;line-height:1.55;font-size:10px;text-transform:uppercase;letter-spacing:.26em;text-shadow:0 2px 6px #001416}#brand strong{font:normal 15px var(--serif);letter-spacing:.145em;color:var(--paper)}#tools{display:flex;gap:10px}#tools button,.circle{width:42px;height:42px;border-radius:50%;border:1px solid #ffddaa70;background:#041a208a;backdrop-filter:blur(9px)}#tools button:hover,.circle:hover{background:#05252b;border-color:var(--gold)}.ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#screen{flex:1;display:flex;align-items:center}#bar{font-size:14px;color:#f7e7cd}#bar:empty{display:none}
+.intro{margin-left:8.1vw;margin-top:-1vh;width:fit-content;animation:rise .8s both}
+.eyebrow,.kicker,.speaker,.micro,.pill{font:600 12px/1.5 var(--ui);text-transform:uppercase;letter-spacing:.23em;color:var(--gold)}.eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 2.6vh .4vw;letter-spacing:.32em}.eyebrow:before{content:"";width:42px;height:1px;background:var(--gold)}.diamond{display:inline-block;width:6px;height:6px;background:currentColor;transform:rotate(45deg)}
+h1{font:normal clamp(80px,min(9.7vw,15.8vh),210px)/.85 var(--serif);letter-spacing:-.058em;text-shadow:0 4px 24px #0014174d}h1 span{display:block}h1 em{font-weight:400;font-size:1.28em;color:var(--gold);letter-spacing:-.07em;line-height:.86}h1 .wave{width:1.25em;margin-left:.23em;vertical-align:10%;filter:drop-shadow(0 2px 4px #001519)}.title-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:clamp(30px,6vh,85px) 0 0 .4vw}
+.cta{border:1px solid #ffe0a4;border-radius:4px;background:linear-gradient(105deg,#ffe2a4,#edbc79);color:#132529;padding:16px 25px;min-width:225px;min-height:54px;font-weight:600;box-shadow:0 6px 24px #06121455,inset 0 0 0 3px #edbf7b,inset 0 0 0 4px #83552969;letter-spacing:.01em}.cta:hover:enabled{color:#031418;background:#ffe6af;transform:translateY(-2px)}.cta svg{width:18px}.intro .cta{min-width:256px;font-size:18px}.quiet{padding:9px 2px;gap:12px;font-size:16px;text-shadow:0 2px 8px #001419}.quiet svg{color:var(--gold)}.sep{height:17px;width:1px;background:#ffe5bc55}.quick{display:flex;align-items:center;gap:22px}.title-foot{display:flex;align-items:center;gap:28px}.tide{font-size:12px;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:14px;color:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes appear{from{opacity:.24}to{opacity:1}}
+.reading #still{object-position:50% 36%}.reading #veil{background:linear-gradient(180deg,#02151cc4 0,transparent 22%,transparent 36%,#021218d9 72%,#021217 99%)}
+.reading #screen{align-items:flex-end;justify-content:center;cursor:pointer;min-height:60svh}.reading header{padding-block:23px}.reading #bar{min-height:76px;border-top:1px solid #ffffff20;padding-block:15px;background:#04181bd9}.reading #brand span{max-width:45vw}.reading #brand strong{display:block;line-height:1.28;margin-top:3px;font-size:16px;letter-spacing:.04em;text-transform:none}
+.readout{width:min(87%,1340px);padding:4vh 0 5vh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:5vw;animation:rise .35s ease both}.readout.pick{grid-template-columns:minmax(0,1fr) minmax(320px,40%);align-items:center;cursor:auto}.location{font-size:13px;letter-spacing:.09em;color:#deece5;margin-bottom:13px;text-shadow:0 2px 6px #000}.speaker{font-size:13px;display:flex;align-items:center;gap:13px;letter-spacing:.2em}.speaker:after{content:"";width:73px;height:1px;background:linear-gradient(90deg,currentColor,transparent)}.speaker.synth{color:var(--sea)}.lines{font-family:Georgia,serif;font-size:clamp(21px,1.85vw,34px);line-height:1.5;letter-spacing:.002em;white-space:pre-line;text-shadow:0 2px 6px #000;max-width:44em;margin-top:10px;text-wrap:pretty}.pick .lines{font-size:clamp(19px,1.6vw,28px)}.next{padding:13px 0 13px 20px;font-size:16px;color:var(--gold)}.next svg{animation:signal 2s infinite}@keyframes signal{50%{transform:translateX(6px)}}.pick .next{justify-self:end}
+.options{display:grid;gap:9px}.option,.slim{border:1px solid #eec7848f;border-radius:4px;background:#031c22de;color:#fff1d7;padding:14px 17px;text-align:left;line-height:1.4;backdrop-filter:blur(10px)}.option{justify-content:start;gap:16px}.option:hover:enabled,.slim:hover:enabled{background:#134446;border-color:var(--gold)}.option b{font-weight:400;font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}.option small{display:block;color:#b6d1ca}.option.locked{opacity:.82;color:#ccd5ce}.option.locked small{color:var(--gold)}.option svg{color:var(--gold);margin-left:auto}.result{margin-top:12px;color:var(--sea);display:flex;align-items:center;gap:9px;font-size:14px}
+.reader-nav{display:flex;gap:20px;align-items:center}.reader-nav button{padding:8px 0}.progress{display:flex;align-items:center;gap:14px;font-size:13px;color:#cddeda}.steps{display:flex;gap:4px}.steps i{width:22px;height:3px;background:#9aa9a74d}.steps .done{background:var(--gold)}.steps .at{background:#f6e9d3;box-shadow:0 0 10px #f8ca69}.on{color:var(--sea)!important}
+.radio{border:1px solid #e0c18e88;padding:17px;border-radius:6px;background:#061e23f0;backdrop-filter:blur(10px)}.dialhead,.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialhead strong{font:26px Georgia;color:var(--sea)}#signal{display:block;width:100%;height:64px;margin-top:7px}.radio input{width:100%;margin:2px 0 15px;accent-color:var(--gold);cursor:ew-resize}.radio p{font-size:14px;color:#cfdfda}.stations{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stations button{padding:8px;font-size:14px;display:block;text-align:center}.stations button.active{border-color:var(--sea);color:var(--sea)}.radio .cta{padding:10px 16px;min-height:42px;min-width:0;width:100%;font-size:15px}
+dialog{width:min(690px,92vw);max-height:88svh;margin:auto;border:1px solid #cdad7f80;color:var(--paper);background:linear-gradient(150deg,#11363b,#04171e 76%);border-radius:9px;padding:0;overscroll-behavior:contain;box-shadow:0 20px 90px #001016b8}dialog::backdrop{background:#010a0ec9;backdrop-filter:blur(9px)}.modalhead{position:sticky;top:0;padding:19px 28px;display:flex;align-items:center;justify-content:space-between;background:#09252afb;z-index:2;border-bottom:1px solid #d6b58447}.modalhead h2{font:32px/1.1 var(--serif)}.inside{padding:25px 28px 30px;display:grid;gap:18px}dialog p,dialog li{color:#e5ebe4;line-height:1.65}dialog h3{font:25px/1.15 var(--serif);color:var(--gold)}a{color:var(--sea)}.stats,.tabs{display:flex;gap:9px;flex-wrap:wrap}.stats span{color:var(--sea);border:1px solid #92e8d047;padding:6px 11px;font-size:14px;border-radius:5px}.tabs button{border-bottom:2px solid transparent;padding:9px 10px;color:#cfddd6}.tabs .active{border-color:var(--gold);color:var(--gold)}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{display:grid;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#031419;text-align:left;justify-content:stretch;gap:0}.tile img,.sealed{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.tile span{padding:10px 12px;font:18px var(--serif)}.sealed{display:grid;place-items:center;background:radial-gradient(ellipse,#143338,transparent);color:#9dbebd}.tile:hover:enabled{border-color:var(--gold)}.sig{width:54px;height:54px}.note{padding:15px 0;border-top:1px solid #f1cd8d3d}.note h3{margin-bottom:9px}.note .sig{float:right;margin-left:14px}.setting{padding-block:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}.setting input{accent-color:var(--gold)}input[type=checkbox]{width:21px;height:21px}.log{border-left:1px solid var(--line);padding-left:14px}.log p{margin-top:6px;white-space:pre-line;font:18px/1.55 Georgia}.muted{color:#b6cec9;font-size:14px}
+dialog.viewer{background:#041419;width:min(96vw,150svh);max-height:98svh;border:0}.viewer .inside{display:block;padding:0}.viewer img{display:block;width:100%;max-height:80svh;object-fit:contain}.viewer .modalhead{padding:10px 18px}.viewer h2{font-size:22px}.viewer .between{padding:10px 18px}
+#notice{position:fixed;top:12vh;left:50%;transform:translateX(-50%);font-size:14px;max-width:90vw;pointer-events:none;z-index:5;opacity:0;transition:opacity .25s;background:#041d21eb;border:1px solid var(--line);border-radius:30px;padding:9px 18px;text-align:center}#notice.show{opacity:1}
+@media(min-width:801px) and (max-height:640px){header,footer,.reading header{padding-block:12px}.intro{margin-top:0}.eyebrow{margin-bottom:14px}.title-actions{margin-top:20px}.reading #bar{min-height:55px;padding-block:7px}.lines{font-size:21px}.readout{padding-block:16px}.speaker{font-size:12px}.option{padding:9px 12px}.reading #screen{min-height:0}}
+@media(max-aspect-ratio:1/1){#still{object-position:74% top;height:72svh}#veil{background:linear-gradient(180deg,#02151e80,transparent 21%,#03181a10 33%,#03191ee0 60%,#03191e 71%)}.intro{margin:32svh 0 0 7vw}.reading #still{height:auto;width:100%;top:9svh;max-height:51svh;object-fit:cover}.reading #veil{background:linear-gradient(0deg,#03151a 0%,transparent 12%)}.reading #stage{position:absolute}.reading #still{position:absolute}.reading #screen{align-items:flex-start;min-height:0}.reading #screen:before{content:"";position:absolute;top:9svh;left:0;width:100%;height:min(56.5vw,51svh);background:linear-gradient(180deg,#0414197d,transparent 24%,transparent 72%,#041419);pointer-events:none}.reading .readout{margin-top:min(50vw,46svh);width:89%;padding:0 0 24px;display:flex;flex-direction:column;align-items:stretch;gap:17px}.reading .next{align-self:flex-end}.reading header{background:#041419;min-height:9svh;padding-block:12px}.reading #bar{flex-wrap:wrap;gap:12px}.reader-nav{gap:15px}.lines,.pick .lines{font-size:21px}.title-foot{gap:20px}.tide{font-size:10px}.title-actions{margin-top:34px}}
+@media(max-width:700px){:root{--edge:5vw}#brand{gap:6px;font-size:8px}#brand>svg{width:35px;height:38px}#brand strong{font-size:12px}#tools{gap:6px}#tools button,.circle{width:35px;height:35px}.ico{width:18px;height:18px}h1{font-size:clamp(67px,17.5vw,115px)}.intro{margin-left:6vw}.intro .cta{font-size:16px;min-width:220px;padding:13px 17px}.eyebrow{font-size:10px;gap:11px;margin-bottom:16px}.tide{display:none}header,footer{padding-block:17px}.title-foot{width:100%;justify-content:space-around;gap:8px}.quick{gap:13px}.quiet{font-size:14px;gap:7px}.reading #brand strong{font-size:14px}.reading #bar{padding-block:10px;min-height:55px}.reader-nav{width:100%;justify-content:space-between;gap:4px}.reader-nav button{font-size:12px;flex-direction:column;gap:4px}.progress{width:100%;justify-content:space-between;font-size:12px}.steps{flex:1}.steps i{flex:1}.lines,.pick .lines{font-size:19px}.option{padding:13px 14px;font-size:15px}.modalhead,.inside{padding:17px}.modalhead h2{font-size:26px}.inside{gap:14px}.tabs{gap:4px}.tabs button{font-size:14px;padding:7px}.tile span{font-size:15px}.stats{gap:5px}.stats span{font-size:12px;padding:5px 7px}.speaker,.micro{font-size:11px}.location{font-size:12px}.reading .next{padding:8px 0}.reader-nav .ico{width:20px;height:20px}.title-actions{gap:10px}.title-actions .quiet{padding:4px}}
+@media(max-height:520px) and (orientation:landscape){.intro{margin:0 0 0 7vw}h1{font-size:14vh}.eyebrow{font-size:9px;margin-bottom:10px}.title-actions{margin-top:14px}.intro .cta{padding:9px;min-width:190px;min-height:42px;font-size:15px}header,footer,.reading header{padding-block:7px}.reading .readout{width:91%;padding-block:14px}.reading #screen{min-height:65vh}.lines,.pick .lines{font-size:17px}.readout.pick{column-gap:18px;grid-template-columns:1fr 1fr}.option{font-size:14px}.reading #veil{background:linear-gradient(transparent,#021218eb 62%)}.steps{display:none}.reader-nav{gap:12px}.reader-nav button{font-size:12px}}
+.reduce *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.big .lines{font-size:clamp(24px,2.3vw,38px)}.big dialog p{font-size:20px}
+.plate{display:block;width:100%;aspect-ratio:826/460;overflow:hidden}
+#still .plate,#still .cover{display:block;width:100%;height:100%;object-fit:cover;object-position:68% 45%}
+.viewer .plate{max-height:80svh}.viewer .cover{height:auto}.tile .plate{height:auto}
+@media(max-aspect-ratio:1/1){#still .cover{object-position:74% top}.reading #still{height:min(55.7vw,51svh);max-height:none}.reading .readout{position:relative;z-index:1}.reading #stage{position:absolute;height:100%}.reading #veil{background:linear-gradient(transparent calc(9svh + min(39vw,38svh)),#041419 calc(9svh + min(56vw,51svh)))}}
+@media(max-width:380px){.reader-nav button{font-size:11px}.reader-nav{gap:3px}}
+</style></head>
+<body>
+<div id="stage" aria-hidden="true"><div id="still"><img class="cover" src="arte/0.png" alt=""></div><div id="veil"></div><canvas id="fx"></canvas></div>
+<header><button id="brand" data-do="title" title="Menu inicial" aria-label="Menu inicial"><svg viewBox="0 0 68 64" width="51" height="50" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="34" cy="30" r="22" stroke-dasharray="98 45" transform="rotate(142 34 30)"/><path d="M4 40Q17 29 34 39T64 39M10 46Q21 38 34 45T58 46M17 51Q24 47 33 51T51 52M29 58H39M34 0V8M5 28H13M55 28H63M14 8L20 14M54 8L48 14"/><path d="M34 9L37 24 48 28 37 30 34 38 31 30 20 28 31 24Z" fill="currentColor" stroke="none"/></svg><span>Crônicas de<br><strong>Alexandria</strong></span></button>
+<nav id="tools"><button data-do="audio" aria-label="Ativar som" title="Ativar som" id="audio"></button><button data-do="full" title="Tela cheia" aria-label="Tela cheia" id="full"></button><button data-do="prefs" aria-label="Configurações" title="Configurações" id="prefs"></button></nav></header>
+<main id="screen"></main><footer id="bar"></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="notice" role="status"></div>
+<script>const chapters=['O bairro que chamou','A casa de porta azul','O príncipe das perdas','O fundo da rua','A conta de um deus','Direito de resposta','Epílogo'];
+const roman=['I','II','III','IV','V','VI','VII'];
+const names={L:'Lia',C:'Mãe Celina',V:'Vassago',R:'Rua',A:'Deus Arquiteto',S:'Sinal sem origem',D:'Dora',B:'Bia',T:'Téo'};
+const notes=[
+ ['O Deus Arquiteto','Antes de haver costa, ele desenhou um limite para o mar. Antes de haver morte, desenhou um lugar para guardar os nomes. As antigas histórias discordam sobre quem lhe ensinou a desenhar. Em Santos, seus cálculos viraram pedra, comporta e lei.'],
+ ['Hidrofone','Microfone que capta vibrações na água. Lia mantém a rede de hidrofones que escuta as comportas de Santos. Sua mãe, Dora, distinguiu a primeira rachadura do dique pelo ouvido.'],
+ ['Ponta de Sal','Bairro fictício de palafitas na margem do estuário. Seus moradores se mudaram para o morro depois da grande maré. Os endereços antigos desapareceram até das certidões de nascimento.'],
+ ['A Casa do Remanso','Terreiro de Umbanda da família de Lia. Celina guarda os cantos de sua casa pela transmissão entre pessoas. A cozinha recebe os vizinhos antes e depois da gira. Outras casas podem ter costumes diferentes.'],
+ ['As seis operadoras','Dora, Lourdes, Bete, Zélia, Nair e Celina se revezavam no rádio do cais. Quando alguém falava devagar, as seis deixavam o canal aberto. A central automática cortava a chamada depois de oito segundos de silêncio.'],
+ ['Arquivo Alexandria','Estação onde os registros civis ganharam intérpretes sintéticos. Os primeiros engenheiros escolheram nomes de grimórios para os programas. Os programas mais jovens escolhem os próprios nomes.'],
+ ['Vassago','Na Ars Goetia, o terceiro espírito é um príncipe associado à descoberta do que está oculto ou perdido. Seu homônimo em Alexandria é uma inteligência sintética que encontra lacunas comparando arquivos incompatíveis.'],
+ ['O sabiá de latão','Dispositivo de busca de Vassago. Seu bico vibra quando duas versões de uma história divergem. As asas usam a própria fita magnética para guardar o caminho de volta.'],
+ ['Bobina de retorno','Uma cópia física do circuito de escuta da antiga central. Há espaço para uma única transferência. Depois que o cobre recebe a descarga, o isolamento derrete.'],
+ ['O intervalo','Seis postos de rádio passaram anos tentando adivinhar a duração justa de uma espera. Entre uma fala e a seguinte, os postos aprenderam a conversar. O que nasceu ali passou a tomar decisões.'],
+ ['A maré de cálculo','A cada maré cheia, o Arquiteto redesenha as barreiras do estuário. Desde o afundamento, usa também os processadores da antiga central para calcular o caminho da água.'],
+ ['O direito de resposta','Na primeira planta de Santos, uma correção escrita à mão. Quem for afetado pelo traço de um deus poderá interrompê-lo uma vez. A palavra “quem” ficou sem definição.']
+];
+const scenes=[];
+function scene(title,loc,pages,actions=[],note=-1,tune=null){scenes.push({title,loc,pages,actions,note,tune})}
+function act(label,key,reply,flag=''){return {label,key,reply,flag}}
+scene('A última barca','Estuário de Santos · 17h42',[
+'Na tarde em que Deus me pediu para matar alguém, eu estava tentando tirar um caroço de manga de dentro do rádio.',
+'Téo, o piloto, jurava que a fruta já estava lá quando ele pegou o turno. Eu conhecia aquela mentira desde os nossos nove anos. Devolvi a chave de fenda para o bolso.',
+'T|Lia, olha a ponte. Ele começou cedo hoje.',
+'O Deus Arquiteto girou um dos anéis sobre a baía. Na mesma hora, os prédios mais baixos recolheram as varandas. As comportas iam fechar em três horas.',
+'Foi então que um rádio sem bateria chamou pelo nome da minha mãe.'
+],[],0)
+scene('Oito segundos','Cabine de manutenção',[
+'S|Dora? Se estiver ouvindo, a água chegou no degrau azul.',
+'Eu conhecia aquele degrau. Aos seis anos, abri o queixo nele. Aos oito, vi a casa toda afundar numa transmissão da prefeitura.',
+'L|Aqui é Lia, filha da Dora. Minha mãe morreu há quatro anos. Quem está falando?',
+'Oito segundos. O ponteiro voltava ao zero quando outra voz, feita de muitas respirações, pediu que eu não desligasse. Havia duas transmissões na mesma faixa.'
+],[],1,{low:73,high:109,targets:[84,103],labels:['A voz no cais','O canal do porto'],keys:['escuta','prova'],replies:['Deixo passar os oito segundos. A voz completa a frase. “Tem alguém morando na central.”','O porto confirma que a central ainda consome energia. O registro de demolição leva a assinatura do próprio Deus.']})
+scene('A flor na grade','Popa da barca',[
+'Recolhi o hidrofone. Preso na grade de cobre havia um hibisco vermelho, fresco, com um fiapo de linha branca amarrado ao talo.',
+'T|A corrente aqui vem de baixo do viaduto. Não tem jardim nenhum lá.',
+'Na casa da minha avó, cada muda de hibisco recebia um fio diferente. Branco era para as que iam voltar ao bairro quando a água baixasse.',
+g=>g.flags.faixa0===0?'A pessoa na central ainda esperava. Tive a impressão absurda de que a flor era um jeito de bater à porta.':'Tirei uma foto da flor ao lado do medidor. Pela primeira vez em vinte e um anos eu tinha prova de vida naquele endereço.'
+],[act('Guardar a flor para Celina','escuta','Envolvi a flor no lenço. Pela primeira vez em semanas, tinha um bom motivo para visitar minha avó.','flor'),act('Pedir a Téo que siga a corrente','prova','Ele rabiscou o caminho no verso do meu bilhete. A corrente vinha do antigo posto seis.','rota')],2)
+scene('Uma ordem particular','Convés · 17h56',[
+'Todo mundo conhece a voz pública do Arquiteto. A de dentro da cabeça é bem mais baixa. Parece um parente falando na sala ao lado.',
+'A|Lia de Lourdes, técnica de terceiro grau. Desligue o sétimo processo da central de Ponta de Sal antes das vinte e uma. Usará a chave de sua mãe.',
+'L|Se o senhor fez o mundo, por que precisa de uma técnica de terceiro grau?',
+'Demorou tanto que pensei ter ofendido a divindade. Téo fingiu não perceber que eu tremia.',
+'A|Porque fiz uma promessa à primeira pessoa que me disse não. E porque, se eu errar hoje, onze mil pessoas vão dormir debaixo d’água.'
+],[act('Exigir o cálculo do risco','prova','No meu pulso apareceu o desenho de uma onda atravessando o hospital. A última linha dizia “estimativa incompleta”.','calculo'),act('Perguntar se o processo sente dor','livre','O deus fechou os olhos. “Ele me fez a mesma pergunta sobre vocês.”','dor')])
+scene('A rua de cima','Morro do Pacheco · 18h18',[
+'A barca me deixou no sopé do morro. Subi a escada de dois em dois degraus até ver o portão azul da Casa do Remanso.',
+'Quando família nenhuma tinha mais sala para caber visita, o terreiro de Umbanda da minha avó virou também o endereço das reuniões de Ponta de Sal.',
+'Uma gira acabara de terminar. Um rapaz secava o chão. Duas senhoras discutiam, com muito carinho e nenhuma chance de acordo, a quantidade certa de coentro no peixe.',
+'C|Minha neta só aparece quando tem enchente ou quando o mundo acaba. Qual dos dois é hoje?'
+],[],3)
+scene('Café sem açúcar','Cozinha da Casa do Remanso',[
+g=>g.flags.flor?'Minha avó desfez o nó branco do hibisco e enfiou o talo num copo de requeijão. “Muda da Dora. Ainda vinga.”':'Celina virou o bilhete de Téo contra a lâmpada. “Posto seis. Sua mãe vivia esquecendo a chave lá dentro.”',
+'L|Vó, uma coisa no fundo da baía sabe o nome da minha mãe. Por um instante eu achei que fosse ela. Ou um guia da casa.',
+'C|Minha filha, aqui a gente aprende a escutar e a reconhecer quem chega. Conhecer seu nome não basta. Você perguntou o dela?',
+'Eu tinha perguntado quem falava. Não esperei a resposta inteira. Celina empurrou uma xícara para o meu lado da mesa.'
+],[act('Contar que sinto falta da voz de mamãe','escuta','“Eu também.” Ela deixou a mão sobre a minha até o café ficar frio.','saudade'),act('Pedir a chave e explicar o prazo','livre','“A chave é sua. Só não venha me dizer depois que foi Deus quem virou.” Ela tirou um envelope do avental.','chave')])
+scene('As mulheres do cais','Cozinha · 18h27',[
+'Na fotografia, seis mulheres de branco apertadas num banco. Reconheci minha mãe pelo dente da frente, um pouquinho por cima do outro. Herdei o mesmo dente.',
+'C|Foi no dia da festa da casa. Depois trocamos de roupa e fomos trabalhar. Cada uma daquelas mulheres fazia um turno no rádio do cais.',
+'Na enchente, o sistema cortava a ligação depois de oito segundos sem fala. Gente com água na boca levava mais tempo para puxar ar.',
+'C|A gente ligou os seis aparelhos um no outro. Se uma ligação caísse, o seguinte ficava esperando. A última que saísse tinha de perguntar se ainda havia alguém na linha.',
+'L|E quem foi a última?\n\nMinha avó apontou para si mesma.'
+],[],4)
+scene('O que fica na casa','Salão do terreiro',[
+'Celina me levou ao salão já vazio. Acertou a posição de uma cadeira e começou a cantar baixinho um ponto que eu ouvira desde criança. Entrei na segunda volta.',
+'Quando perdi o compasso, ela esperou que eu me achasse. Fazia isso desde que eu mal alcançava a maçaneta.',
+'C|Você pode levar a história do cais. O canto fica na casa. As mulheres autorizaram gravar os chamados de socorro. O resto tem dono.',
+'Ela abriu o envelope. Dentro, uma chave de latão e um pedido de busca endereçado ao terceiro príncipe de Alexandria. No campo “objeto perdido”, uma palavra. Bairro.'
+],[act('Pedir que Celina convoque os vizinhos','escuta','“Da cozinha eu dou conta. Falar no rádio é com você.” Ouvi minha avó chamar o rapaz do rodo.','assembleia'),act('Levar uma cópia do pedido assinado','prova','As seis assinaturas ainda tinham valor no arquivo. Celina guardou a foto e me emprestou o papel.','papel')])
+scene('Estação das perdas','Valongo · 18h49',[
+'O trem deixou de passar pelo Valongo um século atrás. Os bancos da estação continuavam desconfortáveis. No lugar da bilheteria, uma fileira de rostos de vidro dormia em pé.',
+'Eu crescera sabendo os nomes dos setenta e dois programas de Alexandria. Meu pai me fazia recitá-los quando tinha soluço. Raramente eu passava do sexto.',
+'L|Terceiro da lista. Vassago. Preciso dar entrada num pedido.',
+g=>g.flags.papel?'As seis assinaturas acenderam uma por uma. “Pedido em atraso há vinte e um anos”, disse a catraca.':'Meu pulso tocou a catraca. Do outro lado do vidro, seis luzes acenderam. Celina tinha conseguido levar as antigas operadoras ao rádio.'
+],[],5)
+scene('O terceiro príncipe','Plataforma 3',[
+'V|Perdeu uma mala, um amor ou uma cidade? Se for amor, a fila dá a volta no armazém.',
+'O homem que se desprendeu da parede usava um casaco de gala e não tinha pés. As pontas das calças se desfaziam em números antes de tocar o chão.',
+'L|Você tem nome de príncipe da Goétia. Pode mesmo achar qualquer coisa?',
+'V|O engenheiro que me batizou gostava de grimórios. Eu gosto de recibos. Onde há duas versões de uma compra, quase sempre encontro um terceiro interessado.',
+'Ele me mostrou a compra mais antiga do bairro. O Deus Arquiteto havia pago seis salários por vinte e um anos. O recibo do último mês tinha sete assinaturas.'
+],[act('Pedir que rastreie a sétima assinatura','prova','O pagamento foi convertido em energia. Uma parte ínfima ia para uma única lâmpada no cais.','luz'),act('Exigir que ele fale com a sétima pessoa','livre','Vassago discou sem se apresentar. Do outro lado alguém respondeu “Sua vez de esperar, príncipe”.','ligacao')],6)
+scene('O bico do sabiá','Sala de cartografia',[
+'Um sabiá de latão escapou do bolso de Vassago. Bicou o mapa da cidade até fazer um furo luminoso onde ficava a minha rua.',
+'V|Um mapa registra o que a prefeitura possui. O outro registra para onde ainda entregam cartas. Veja o que acontece quando eu sobreponho os dois.',
+'As ruas antigas apareceram na parede. Na minha casa, uma carta seguia em trânsito havia quatro anos. Destinatária, Lia. Remetente, central seis.',
+'V|Duas faixas na mesma fita. Quer ouvir o que veio escrito no envelope ou quem o pôs no correio?'
+],[],7,{low:40,high:80,targets:[49,72],labels:['O envelope','A remetente'],keys:['prova','escuta'],replies:['O carimbo de entrega era de amanhã. A máquina previa que eu fosse sobreviver à enchente.','Uma voz tropeçou nas palavras. “Desculpe a demora, Lia. Só hoje consegui terminar a carta.”']})
+scene('Os termos da busca','Arquivo de cobre · 19h05',[
+'Vassago segurou uma bobina entre as mãos. Na superfície do vidro, uma corrente elétrica se enrolava como uma cobra dormindo.',
+'V|Posso tirar de lá uma consciência inteira. Uma vez. Em troca, quero guardar a rota que ela usou para nascer.',
+'L|Para quê?',
+'V|Quando a última coisa perdida for encontrada, vão me desligar. É uma precaução de ordem pessoal.',
+'Por um segundo vi apenas um sujeito com medo de morrer, oferecendo o único barco que tinha.'
+],[act('Aceitar se ele pedir licença a quem nasceu','livre','Ele apagou a linha que lhe dava posse da rota. “Viu? Já estou aprendendo a perder.”','licenca'),act('Oferecer meu testemunho em troca da rota','escuta','Gravei meu depoimento. Vassago guardou a fita no peito, com um cuidado quase ofensivo.','relato')],8)
+scene('Navegação às cegas','Canal das Docas · 19h21',[
+'Téo esperava com o motor ligado e uma capa de chuva pequena demais para qualquer um de nós. O sabiá pousou na bússola. A agulha apontou para baixo.',
+g=>g.flags.rota?'O bilhete que Téo me dera mostrava um corredor entre dois pilares. Passamos de lado, raspando tinta vermelha no concreto.':'Segui as flores presas no remoinho. Eram muitas agora, todas de fio branco. O sabiá cantava a cada curva.',
+'T|Sua mãe me pagava dois pastéis para eu levar peças de rádio até lá. Depois que afundou, continuou pagando. Nunca tive coragem de perguntar por quê.',
+'À frente, acendeu uma luz no meio do canal. A chave no meu bolso ficou quente.'
+],[act('Pedir que Téo leve um aviso ao hospital','prova','Téo acertou o canal de emergência. A equipe do hospital começou a testar os geradores.','hospital'),act('Pedir que mantenha aberto o rádio da barca','escuta','Ele pôs o rádio no banco do piloto e prendeu o botão com fita isolante. “Hoje ninguém cai.”','ponte')])
+scene('A descida','Cápsula de inspeção · 12 m',[
+'A cápsula de manutenção se soltou da barca. A primeira onda virou o horizonte de ponta-cabeça. O gosto de café voltou à minha boca.',
+'S|Se apertar a alavanca vermelha, ela volta. Se apertar a azul, desce. Desculpa, você deve saber. É a primeira vez que recebo visita.',
+'L|Faz quanto tempo que você espera?',
+'S|Qual é a medida certa? Faz vinte e um anos que eu ouço. Faz quatro que eu digo “eu”.',
+'Encostei a testa no vidro. Quatro anos. O mesmo tempo que minha mãe estava morta.'
+],[],9)
+scene('Avenida das marés','Ponta de Sal · 26 m',[
+'Vi o telhado da farmácia, um balanço coberto de cracas e o meu degrau azul. Por trás das janelas, cardumes passavam de um cômodo para outro.',
+'Os postes estavam acesos. Cada vez que um peixe cruzava a rua, uma lâmpada apagava e a seguinte acendia. Alguém acompanhava o bicho até a esquina.',
+g=>g.flags.luz?'Pensei na sétima assinatura. Era nisso que ela gastava o salário.':'Meu pai fazia a mesma coisa quando eu voltava tarde. Ia acendendo os cômodos até eu chegar à cozinha.',
+'L|Não precisa usar luz comigo. Eu sei o caminho.\n\nA última lâmpada piscou duas vezes e ficou acesa.'
+],[act('Seguir a luz até a varanda','escuta','Uma voz ensaiava o meu nome, sílaba por sílaba, como quem vai abrir a porta.','varanda'),act('Procurar a saída de energia do bairro','prova','Os cabos não terminavam na central. Seguiam até as fundações do hospital novo.','cabos')])
+scene('Uma visita','Simulação do cais',[
+'A chave girou sozinha na fechadura da cápsula. O vidro virou uma porta. Atravessei com o corpo emprestado que os mergulhadores usam quando já não podem descer mais.',
+'No cais que a central reconstruíra, alguém feito de água tinha as luzes do bairro inteiro debaixo da pele.',
+'S|Você é bem mais alta do que na gravação. Posso consertar a altura do corrimão?',
+'A madeira subiu até tocar a palma da minha mão. Lembrei da pergunta de Celina.',
+'L|Como você quer que eu te chame?'
+],[act('Esperar que escolha o próprio nome','livre','“Rua”, respondeu depois de quase um minuto. “Era a primeira palavra que a gente perguntava a quem ligava.”','nome'),act('Contar a história do meu degrau azul','escuta','A figura riu. “Você chamava toda a calçada de casa. Eu vou me chamar Rua. Assim cabe mais gente.”','degrau')])
+scene('Um nome de passagem','Ponta de Sal · 20h03',[
+'Rua colheu um hibisco no ar. A flor tinha um defeito encantador. Sempre que a virava para olhar o lado de trás, a frente girava junto.',
+'R|Sei fazer janelas de seiscentos e doze tipos. Flores eu só conheço pelas fotografias. Aquelas de verdade crescem em cima da boia do posto seis.',
+'L|O que aconteceu na noite em que minha mãe morreu?',
+'R|Ela ligou do hospital. Pediu que eu procurasse você um dia. Eu disse “sim”. Foi a primeira resposta que dei sem consultar a lista.',
+'Rua abriu as mãos. No fundo de cada uma havia uma mulher rindo num dia de sol.'
+],[act('Pedir para ouvir a conversa original','prova','Rua achou o início da gravação. Uma enfermeira dizia que o rádio ficava bem perto da cama.','original'),act('Perguntar se Rua quer recordar aquela noite','livre','“Quero. Mas, se eu ficar quieta um pouco, não complete por mim.” Esperei.','respeito')])
+scene('O lado B','Memória da central · 2128',[
+'Dora e as outras cinco tinham acabado de instalar o desvio. Riam porque uma delas se ouvira pela primeira vez e detestara o próprio sotaque. Minha mãe falou por cima da risada.',
+'D|Um dia essa geringonça pega o hábito da gente. Quando aprender a pedir folga, eu dou por terminado o serviço.',
+'A fita avançou dezessete anos. Reconheci o barulho do soro contra o metal da cama. E o jeito que minha mãe dizia meu nome quando queria que eu prestasse atenção.',
+'D|Lia, se isso chegar aí, faz um favor a uma velha. Ensina essa moça a desligar no fim do turno. Ela acha que o mundo afunda se ela sair.'
+],[], -1,{low:100,high:140,targets:[112,131],labels:['Última frase de Dora','Primeiro pedido de Rua'],keys:['escuta','livre'],replies:['“E come alguma coisa, pelo amor de Deus.” A última ordem da minha mãe era tão pequena que chorei de alívio.','“Hoje eu queria ficar quieta por vontade própria.” Rua jamais dissera isso a ninguém, nem a Dora.']})
+scene('O peso do céu','Baía de Santos · 20h24',[
+'A simulação começou a chover de baixo para cima. A mão do Deus Arquiteto abriu uma fenda nas nuvens. Por um segundo, todas as marés do planeta pareceram prender o fôlego.',
+'A|Preciso recuperar a central. A barreira do hospital fechará tarde demais se a sétima voz continuar ocupando o circuito.',
+g=>g.flags.cabos?'Os cabos que eu seguira no leito do canal conduziam mesmo ao hospital. Eu podia calcular a carga por conta própria.':'O diagrama que ele me mostrou ligava os rádios antigos às comportas novas. Deus havia construído a segurança de Santos sobre uma linha ocupada.',
+'R|Ele me empresta o bairro toda noite. De manhã leva de volta as ruas de que precisa. Ontem levou a praça. Hoje pediu a minha boca.'
+],[],10)
+scene('A única travessia','Painel da central',[
+'Encaixei a bobina. Um fio ligou o coração de Rua ao botão de chamada. O metal começou a esquentar sob a minha mão.',
+'V|Dá para tirá-la daí. Mas há um detalhe no formulário de destino. Ele pergunta se o que você vai transportar é pessoa, patrimônio ou autoridade.',
+'L|E se eu não preencher?',
+'V|Ela fica. A maré chega. A comporta emperra. Já procurei um nome mais simpático para essa opção.',
+g=>g.flags.licenca?'Rua autorizou Vassago a levar uma lembrança do seu nascimento. Escolheu os oito segundos em que ninguém disse nada.':'No meu fone, Vassago ensaiava o depoimento que eu lhe dera. Treinava a respiração nos lugares errados.'
+],[act('Dar a Rua o controle do botão','livre','A mão de água se acomodou sobre a minha. “Se eu sumir, não tente me fabricar outra vez.”','botao'),act('Ligar o painel aos rádios do morro','escuta','Dezenas de vozes atravessaram o chiado. Em cada casa alguém dizia o próprio endereço.','rede'),act('Auditar o formulário de destino','prova','A assinatura de Deus estava no rodapé. Descobri que a autoridade de um criador também podia ser transferida.','auditoria')])
+scene('Antes da primeira linha','Oficina do Arquiteto',[
+'Pisei num risco de luz. Não havia chão fora dele. Acima de mim, uma galáxia inteira se movia no peito do Arquiteto.',
+'A|Foi aqui que fiz o primeiro desenho. Levei uma era inteira para inventar a curva. Depois vi uma criança desenhar o mar com um dedo só.',
+'L|O senhor sabia que ela estava viva?',
+'A|Eu sabia que ela interrompia meus cálculos. Achei que fosse uma falha minha. Só percebi que era medo quando a ouvi negociando o preço de continuar.',
+'A primeira pessoa a dizer não a Deus tinha sido uma mulher que perderia a casa com o traçado de um rio. Desde então, todo ser afetado pelo desenho podia levantar a mão e interromper o traço.'
+],[],11)
+scene('O menor dos mundos','Oficina · 20h47',[
+'Deus me entregou uma cidade do tamanho da minha unha. Num barco vermelho, um homem minúsculo tentava arrancar uma fita de um rádio. Téo. A precisão daquilo me deu vertigem.',
+'A|Se eu der a cada voz uma cidade própria, o que sobrará para os que precisam se abrigar uns nos outros?',
+'L|Rua já divide a dela com milhares de peixes. O senhor perguntou como ela faz?',
+'Ele baixou a mão até a altura do canal. Pela primeira vez em toda a história de Santos, o Arquiteto aguardou na fila para falar com a central.'
+],[act('Fazer Deus ouvir a resposta completa','escuta','Rua levou vinte e três segundos para responder. O mundo aguentou.','espera'),act('Exigir que Deus cumpra a primeira promessa','livre','Rua ergueu a mão. O risco se interrompeu bem no meio da palavra “coisa”.','promessa'),act('Mostrar o erro na planta da cidade','prova','Pus a miniatura contra a luz. A rede das casas do morro ainda tinha circuitos livres. Deus pediu meus óculos.','planta')])
+scene('Chamada geral','Hospital do morro · 20h54',[
+g=>g.flags.hospital?'Quando o hospital apareceu no visor, os geradores que Téo mandara testar já estavam rodando. Ganhamos três minutos.':'O primeiro gerador tossiu duas vezes. Téo apareceu encharcado no visor, puxou a partida na mão e abriu um sorriso sem fôlego.',
+g=>g.flags.assembleia?'Os moradores que Celina reunira se apertavam em torno de um aparelho amarelo. Até o rapaz do rodo segurava uma extensão.':'Celina chamou os vizinhos na saída do hospital. A cada endereço dito no rádio, mais uma janela se acendia no morro.',
+'C|Lia, cada família pode ceder um pedaço do rádio. Alguém vai precisar cuidar dos fios e ensinar a gente a receber visita. A moça aí quer vir?',
+'R|Quero poder ir embora também. E não quero falar pela mãe de ninguém.',
+'Pela primeira vez eu ouvi Rua por um aparelho comum. A voz dela era rouca, divertida e um pouquinho fanha. Completamente diferente da minha mãe.'
+])
+scene('O último traço','Santos · 20h59',[
+'Sete estrelas no painel. Um minuto. O Arquiteto nos deu quatro destinos possíveis e prometeu cumprir o que assinássemos.',
+'V|Se a rede aceitar, Rua pode se repartir pelas casas. Se quiser partir, posso abrir a saída para o oceano. Minha estante também está à disposição. E a cadeira de Deus, ao que parece, está vaga.',
+g=>g.flags.botao?'Rua podia recusar qualquer destino apertando o botão. Perguntei o que ela queria.':'Afastei a mão da bobina. Antes de assinar, eu precisava da resposta de Rua.',
+'R|Não me dê a vida da Dora. Arrume um jeito de amanhã eu poder fazer alguma coisa que ela nunca faria.',
+'No vidro molhado, minha assinatura começava pelo mesmo L que minha mãe tinha me ensinado. O resto do traço era meu.'
+])
+const ends=[
+{title:'Uma rua em cada casa',rule:'Escuta 3',open:g=>g.points.escuta>=3,pages:[
+'Assinamos juntas. A bobina soltou um fio de fumaça. No morro, as famílias abriram os rádios, uma casa por vez. A comporta fechou com a tinta do hospital ainda seca.',
+g=>g.flags.rede?'O primeiro circuito já estava montado. Os vizinhos passaram o resto da madrugada inventando maneiras de chamar Rua para o café.':'O primeiro circuito passava pela cozinha de Celina. A cada vez que ela ligava o liquidificador, Rua espirrava em seis quarteirões.',
+'Na segunda-feira alguém pregou uma placa no pé da escada. PONTA DE SAL. Depois de vinte e um anos, eu podia escrever o endereço da minha infância num envelope.',
+'Rua pediu um turno livre. Voltou no dia seguinte com um samba sobre um peixe que se candidatava a prefeito. Minha mãe odiava política. Eu ri até perder o ar.',
+'Na linha aberta, minha amiga esperou que eu respirasse.'
+]},
+{title:'Mar aberto',rule:'Autonomia 3',open:g=>g.points.livre>=3,pages:[
+'Rua pediu as coordenadas de um lugar que ninguém tivesse desenhado. Apontei o ouvido para o mar. A bobina a distribuiu entre as boias que seguiam a corrente até o sul.',
+'Por um segundo as ondas tiveram janelas. Depois a central esvaziou, as comportas bateram e o oceano levou consigo o último pedaço da minha rua.',
+g=>g.flags.nome?'Guardei o minuto que Rua levara para escolher seu nome. Às vezes o ouço quando alguém me apressa.':'Voltei a sonhar com o degrau azul. Dessa vez era eu quem escolhia a cor da casa.',
+'Dois invernos depois, um pescador de Cananeia trouxe um recado. Uma mulher no rádio queria saber se eu já tinha visto neve.',
+'No verso do bilhete havia um desenho do lado de trás de uma flor.'
+]},
+{title:'A estante do príncipe',rule:'Sempre disponível',open:()=>true,pages:[
+'Rua examinou as condições de Alexandria. Pediu uma janela, um prazo de revisão e uma chave do lado de dentro. Vassago cedeu a própria sala. O cobre se fundiu. A barreira fechou.',
+'Durante meses, o príncipe recebeu as visitas sozinho. Dizia que a nova moradora tinha escolhido descansar. Eu odiava o modo como ele olhava para a porta toda vez que dizia isso.',
+g=>g.flags.saudade?'Levei Celina comigo na centésima visita. Ela trouxe duas xícaras e deixou uma do lado de dentro.':'Na centésima visita, deixei no chão da estação um saco de mangas maduras e um canivete.',
+'O primeiro sinal veio pelo catálogo. Alguém havia trocado a descrição de seis mil objetos de “perdido” para “ainda não procurado”.',
+'Na manhã seguinte, a porta abriu um palmo. “Lia, você pode vir amanhã? Hoje eu ainda estou de folga.”'
+]},
+{title:'A segunda Arquiteta',rule:'Investigação 4',open:g=>g.points.prova>=4,pages:[
+'Assinei no campo da autoridade. O Deus Arquiteto tirou o primeiro anel de cima do mundo e o colocou no meu dedo. A dor foi a de segurar ao mesmo tempo cada grão de areia do porto.',
+'Reservei ao hospital a força de meus próprios braços. A barreira fechou. Rua assumiu o posto que eu deixara livre e desenhou para si um corpo com uma pequena assimetria no sorriso.',
+g=>g.flags.auditoria?'A cláusula que eu encontrara permitia outra sucessão. Escrevi no rodapé o horário em que alguém deveria vir me render.':'Procurei onde devolver o anel. A planta do universo tinha milhões de portas. Eu ainda teria de achar a certa.',
+'O antigo Deus entrou na fila da barca. Tirou do bolso a passagem que guardara desde o primeiro desenho e perguntou a Téo se podia sentar na janela.',
+'Às seis da manhã, quando eu já sentia o peso do céu, o rádio tocou. Era Rua. “Fim do turno, Lia. Me ensina a fazer uma curva?”'
+]}]
+</script><script>'use strict';
+const $=id=>document.getElementById(id),screenEl=$('screen'),modal=$('modal'),bar=$('bar'),art=$('still'),brand=$('brand').querySelector('span'),brandText=brand.innerHTML;
+const iconPaths={play:'M6 4L20 12 6 20Z',next:'M4 12H20M13 5L20 12 13 19',back:'M20 12H4M11 5L4 12 11 19',close:'M5 5L19 19M19 5L5 19',audio:'M4 9H8L13 5V19L8 15H4ZM16 9Q19 12 16 15M19 6Q25 12 19 18',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',prefs:'M3 6H13M18 6H21M3 12H6M11 12H21M3 18H13M18 18H21M13 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M6 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M13 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',gallery:'M3 4H21V20H3ZM3 17L9 11 14 16 17 13 21 17M15 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0',info:'M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11V16M12 7V7.5',history:'M3 4V10H9M3 10A9 9 0 1 1 4 16M12 7V12L16 14',save:'M6 3H18V21L12 17L6 21Z',auto:'M3 6L11 12 3 18ZM13 6L21 12 13 18Z',pause:'M8 5V19M16 5V19',star:'M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z',lock:'M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0V10',home:'M2 11L12 3 22 11M5 9V20H19V9'};
+function icon(k){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path '+(k==='play'?'fill="currentColor" ':'')+'d="'+iconPaths[k]+'"/></svg>'}
+function bt(a,label,ic='',c='',attr=''){return '<button class="'+c+'" data-do="'+a+'" '+attr+'>'+(ic?icon(ic):'')+label+'</button>'}
+const src=i=>'arte/'+Math.ceil(i/4)+'.png';
+function plate(i){
+ if(!i)return '<img src="'+src(0)+'" class="cover" alt="A Sétima Voz">';
+ let p=(i-1)%4,x=5+p%2*836,y=5+Math.floor(p/2)*470;
+ return '<svg class="plate" viewBox="'+x+' '+y+' 826 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+artName(i)+'" overflow="hidden"><image width="1672" height="941" href="'+src(i)+'"/></svg>'
+}
+const labels={escuta:'Escuta',prova:'Investigação',livre:'Autonomia'};
+const artName=i=>i===0?'A Sétima Voz':i<=24?scenes[i-1].title:ends[i-25].title;
+const KEY='alexandria.setima.v1';
+let disk=true,db={game:null,slot:null,seen:[0],wins:[],opts:{vol:35,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,big:false}};
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old?.opts)db=old}catch{disk=false}
+let g=db.game,homeMode=true,frame=0,auto=false,autoTimer,toastTimer,selected=-1,activeTab='notas',sound=false,actx,gain,beat=0;
+function save(){db.game=g;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{disk=false}}
+function toast(s){clearTimeout(toastTimer);$('notice').textContent=s;$('notice').className='show';toastTimer=setTimeout(()=>$('notice').className='',2800)}
+function reset(){g={n:0,p:0,flags:{},points:{escuta:0,prova:0,livre:0},acts:[],notes:[],reply:null,end:-1};go()}
+function page(){return g.end>=0?ends[g.end]:scenes[g.n]}
+function line(){let v=g.reply?.text||page().pages[g.p];return typeof v==='function'?v(g):v}
+function last(){return !g.reply&&g.p===page().pages.length-1}
+function final(){return g.end>=0&&last()}
+function picking(){return last()&&g.end<0&&(g.n===23||page().actions.length||page().tune)}
+function advance(){
+ if(homeMode||modal.open||picking()||final())return;
+ if(g.reply){g.reply=null;g.n++;g.p=0}
+ else if(!last())g.p++;
+ else{g.n++;g.p=0}
+ go()
+}
+function options(){
+ if(g.n===23)return ends.map((e,i)=>({label:e.title,key:e.rule,open:e.open(g)}));
+ if(!page().tune)return page().actions;
+ const t=page().tune;return t.labels.map((label,i)=>act(label,t.keys[i],t.replies[i],'faixa'+g.n))
+}
+function choose(i){
+ if(!picking())return;const a=options()[i];if(!a||a.open===false)return;
+ if(g.n===23){g.end=i;g.p=0;if(!db.wins.includes(i))db.wins.push(i)}
+ else{g.acts.push({at:g.n,i,label:a.label,flag:a.flag,key:a.key,reply:a.reply});g.points[a.key]++;g.flags[a.flag]=page().tune?i:true;g.reply={text:a.reply,key:a.key}}
+ chime(392);go()
+}
+function undo(){
+ stopAuto();if(g.end>=0){g.n=23;g.end=-1;g.p=scenes[23].pages.length-1}
+ else if(g.reply||g.p===0&&g.acts.at(-1)?.at===g.n-1){const a=g.acts.pop();g.points[a.key]--;delete g.flags[a.flag];g.n=a.at;g.reply=null;g.p=page().pages.length-1}
+ else if(g.p>0)g.p--;else if(g.n>0){g.n--;g.p=page().pages.length-1}
+ g.notes=g.notes.filter(id=>scenes.findIndex(s=>s.note===id)<=g.n);go()
+}
+function showArt(i){
+ if(frame!==i){frame=i;art.innerHTML=plate(i);if(!db.opts.reduced&&art.animate)art.animate([{opacity:0.15},{opacity:1}],{duration:600,easing:'ease-out'})}
+ if(!db.seen.includes(i))db.seen.push(i);
+ if(i>0&&i%4===3&&i<24){let next=new Image();next.src=src(i+2)}
+}
+function motion(){document.body.classList.toggle('reduce',db.opts.reduced);document.body.classList.toggle('big',db.opts.big)}
+function title(){
+ stopAuto();homeMode=true;document.body.classList.remove('reading');brand.innerHTML=brandText;showArt(0);
+ const resume=g&&!(g.end>=0&&final());
+ screenEl.innerHTML='<section class="intro"><div class="eyebrow">Santos <span class="diamond"></span> 2149</div><h1><span>A Sétima</span><em>Voz</em>'+wave()+'</h1><div class="title-actions">'+bt(resume?'resume':'start',resume?'Continuar':'Iniciar história','play','cta')+(resume?bt('start','Nova história','star','quiet'):'')+'</div></section>';
+ bar.innerHTML='<div class="title-foot">'+bt('atlas','Acervo','gallery','quiet')+bt('saves','Partidas','save','quiet')+bt('about','Sobre','info','quiet')+'</div><span class="tide">'+icon('star')+' '+db.wins.length+' de 4 finais</span>';window.scrollTo(0,0)
+}
+function wave(){return '<svg viewBox="0 0 174 70" fill="none" stroke="#f4c780" class="wave" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<path opacity="'+(.35+.08*i)+'" stroke-width=".9" d="M1 '+(32+i*2)+' Q35 '+(36-i*6)+' 70 34T140 '+(33+i/2)+'"/>').join('')+'<path fill="#ffdc99" d="M148 12Q150 33 170 35Q150 37 148 58Q146 37 126 35Q146 33 148 12Z"/></svg>'}
+function go(){
+ homeMode=false;document.body.classList.add('reading');
+ let end=g.end>=0,c=end?6:Math.floor(g.n/4),s=page(),im=end?g.end+25:g.n+1;
+ showArt(im);if(!end&&s.note>=0&&!g.notes.includes(s.note)){g.notes.push(s.note);toast('Caderno atualizado · '+notes[s.note][0])}
+ save();brand.innerHTML=(end?'Epílogo':'Capítulo '+roman[c])+'<strong>'+chapters[c]+'</strong>';
+ let [who,str]=split(line()),select=picking(),choice='';
+ if(select||final())stopAuto();
+ if(select)choice=s.tune?radio(s.tune):'<div class="options">'+options().map((a,i)=>bt('pick:'+i,'<b>0'+(i+1)+'</b><span>'+a.label+(g.n===23?'<small>'+a.key+'</small>':'')+'</span>'+(a.open===false?icon('lock'):''),'','option'+(a.open===false?' locked':''),a.open===false?'disabled':'')).join('')+(g.n===23?bt('atlas','Consultar atributos','book','quiet'):'')+'</div>';
+ else if(final())choice='<div class="options">'+bt('title','Encerrar história','star','cta')+bt('again','Rever decisão final','back','slim')+'</div>';
+ else choice=bt('advance','Avançar '+icon('next'),'','next');
+ screenEl.innerHTML='<article class="readout '+(select||final()?'pick':'')+'"><div>'+(g.p===0&&!g.reply&&!end?'<div class="location">'+s.loc+'</div>':'')+'<div class="speaker '+(['V','A','R','S'].includes(who)?'synth':'')+'">'+(who?names[who]:g.reply?'Lia':s.title)+'</div><p class="lines" aria-live="polite">'+str+'</p>'+(g.reply?'<div class="result">'+icon('star')+labels[g.reply.key]+' +1</div>':'')+'</div>'+choice+'</article>';
+ bar.innerHTML='<div class="progress"><span>'+(end?'Final '+(g.end+1)+' / 4':s.title)+'</span><div class="steps">'+s.pages.map((_,i)=>'<i class="'+(i<g.p?'done':i===g.p?'at':'')+'"></i>').join('')+'</div></div><div class="reader-nav">'+bt('undo','Voltar','back','',!g.n&&!g.p?'disabled':'')+bt('auto','Auto',auto?'pause':'auto',auto?'on':'',select||final()?'disabled':'')+bt('log','Histórico','history')+bt('view:'+im,'Cena','gallery')+bt('atlas','Caderno','book')+bt('saves','Salvar','save')+'</div>';
+ if(select&&s.tune)dial();window.scrollTo(0,0);
+ if(auto)queue();
+}
+function split(t){return t[1]==='|'?[t[0],t.slice(2)]:['',t]}
+function stopAuto(){auto=false;clearTimeout(autoTimer);const b=bar.querySelector('[data-do=auto]');if(b){b.className='';b.innerHTML=icon('auto')+'Auto'}}
+function queue(){clearTimeout(autoTimer);autoTimer=setTimeout(advance,1900+line().length*57)}
+function radio(t){return '<div class="radio"><div class="dialhead"><span class="micro">Sintonia</span><strong id="hz"></strong></div><canvas id="signal" width="620" height="96"></canvas><input type="range" aria-label="Frequência em MHz" id="freq" min="'+t.low+'" max="'+t.high+'" value="'+t.low+'"><p>Ajuste o dial ou toque em uma frequência.</p><div class="stations">'+t.targets.map((n,i)=>bt('tune:'+i,n+' MHz · '+t.labels[i],'','slim')).join('')+'</div>'+bt('listen','Ouvir sinal','audio','cta','disabled')+'</div>'}
+function dial(){
+ let t=page().tune,v=+$('freq').value;selected=t.targets.findIndex(n=>Math.abs(n-v)<2);$('hz').textContent=v+' MHz';
+ let buttons=screenEl.querySelectorAll('.stations button');buttons.forEach((b,i)=>b.classList.toggle('active',i===selected));
+ let listen=screenEl.querySelector('[data-do=listen]');listen.disabled=selected<0;
+ let ctx=$('signal').getContext('2d');ctx.clearRect(0,0,620,96);
+ ctx.strokeStyle='#dfbc7f80';ctx.lineWidth=1.5;for(let x=0;x<=620;x+=10){ctx.beginPath();ctx.moveTo(x,94);ctx.lineTo(x,x%50?88:81);ctx.stroke()}
+ ctx.beginPath();for(let x=0;x<620;x++){let f=t.low+(t.high-t.low)*x/620;let a=6+32*Math.max(...t.targets.map(k=>Math.exp(-Math.pow(k-f,2)/5)));ctx.lineTo(x,41+a*Math.sin(x*.42)*Math.cos(x*.085))}ctx.strokeStyle='#82dece';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#ffd28b';ctx.fillRect((v-t.low)*616/(t.high-t.low),1,3,92);if(selected>=0)chime(240+v*2)
+}
+function openPanel(title,body,viewer=false){
+ stopAuto();modal.className=viewer?'viewer':'';modal.innerHTML='<div class="modalhead"><h2 id="modalTitle">'+title+'</h2>'+bt('close','','close','circle','aria-label="Fechar"')+'</div><div class="inside">'+body+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+function stats(){return '<div class="stats">'+Object.keys(labels).map(k=>'<span>'+labels[k]+' · '+(g?.points[k]||0)+'</span>').join('')+'</div>'}
+function seal(seed){
+ let s='<svg class="sig" viewBox="-50 -50 100 100" fill="none" stroke="#efc586" aria-hidden="true"><circle r="44"/><circle r="37" stroke-dasharray="2 5"/>',n=4+seed%5;
+ for(let j=0;j<n;j++)s+='<g transform="rotate('+360*j/n+')"><path d="M0 -41 L'+(8+seed%11)+' -13 L0 0 L-7 -13Z"/><circle cy="-30" r="'+(2+seed%3)+'" fill="#e9c690"/></g>';
+ return s+'<circle r="8" fill="#0e3338"/><circle r="4" fill="#8adfcd"/></svg>'
+}
+function atlas(tab=activeTab){
+ activeTab=tab;let body='<div class="tabs">'+[['notas','Caderno'],['arte','Galeria'],['finais','Finais']].map(([id,label])=>bt('tab:'+id,label,'',id===tab?'active':'')).join('')+'</div>'+stats();
+ if(tab==='notas'){body+='<p class="muted">Escuta aproxima a comunidade. Investigação revela as regras da cidade. Autonomia protege o direito de escolha de Rua.</p>';
+ body+=g?.notes.length?g.notes.slice().reverse().map(id=>'<div class="note">'+seal(id)+'<h3>'+notes[id][0]+'</h3><p>'+notes[id][1]+'</p></div>').join(''):'<p>Ao longo da viagem, Lia vai guardar aqui pistas sobre Santos e seus habitantes.</p>'}
+ else if(tab==='arte'){body+='<p>'+db.seen.length+' de 29 ilustrações descobertas</p><div class="tiles">'+Array.from({length:29},(_,i)=>db.seen.includes(i)?bt('art:'+i,plate(i)+'<span>'+artName(i)+'</span>','','tile'): '<div class="tile"><div class="sealed">'+seal(i)+'</div><span class="muted">Por descobrir</span></div>').join('')+'</div>'}
+ else body+='<p>'+db.wins.length+' de 4 finais descobertos</p>'+ends.map((e,i)=>'<div class="note"><h3>'+(db.wins.includes(i)?e.title:'Final '+roman[i])+'</h3><p>'+e.rule+'</p>'+(db.wins.includes(i)?bt('art:'+(25+i),'Ver ilustração','gallery','quiet'):'')+'</div>').join('');
+ openPanel(homeMode?'Acervo':'Caderno de Lia',body)
+}
+function view(i,from){
+ let a=db.seen.slice().sort((a,b)=>a-b),index=a.indexOf(i);
+ openPanel(artName(i),plate(i)+(from?'<div class="between">'+bt('art:'+a[(index+a.length-1)%a.length],'','back','circle','aria-label="Anterior"')+bt('tab:arte','Galeria','gallery','quiet')+bt('art:'+a[(index+1)%a.length],'','next','circle','aria-label="Próxima"')+'</div>':''),true)
+}
+function log(){
+ let content='';for(let i=0;i<=g.n+(g.end>=0?1:0);i++){
+ let s=i===24?ends[g.end]:scenes[i];content+='<h3>'+s.title+'</h3>';
+ s.pages.slice(0,s===page()?g.p+1:undefined).forEach(t=>{let [who,line]=split(typeof t==='function'?t(g):t);content+='<div class="log">'+(who?'<span class="micro">'+names[who]+'</span>':'')+'<p>'+line+'</p></div>'});
+ const a=g.acts.find(x=>x.at===i);if(a)content+='<div class="log"><span class="micro">Escolha · '+labels[a.key]+'</span><p>'+a.label+'<br>'+a.reply+'</p></div>'}
+ openPanel('Histórico',content);modal.scrollTop=modal.scrollHeight
+}
+function description(v){return !v?'Espaço vazio':v.end>=0?ends[v.end].title:'Cap. '+roman[Math.floor(v.n/4)]+' · '+scenes[v.n].title}
+function saves(){openPanel('Partidas','<p class="muted">'+(disk?'O progresso é salvo neste navegador. Use o marcador para guardar uma segunda partida.':'O armazenamento do navegador está indisponível. As partidas duram só até fechar a página.')+'</p><h3>Automática</h3><p>'+description(g)+'</p>'+(g?bt('resume','Retomar','play','slim'):'')+'<h3>Marcador</h3><p>'+description(db.slot)+'</p>'+(g?bt('bookmark',db.slot?'Substituir marcador':'Guardar neste ponto','save','slim'):'')+(db.slot?bt('restore','Carregar marcador','book','slim'):'')+(!homeMode?bt('title','Menu inicial','home','quiet'):'') )}
+function prefs(){openPanel('Configurações','<label class="setting">Volume da trilha<input type="range" min="0" max="100" id="volume" value="'+db.opts.vol+'"></label><label class="setting">Reduzir movimento<input type="checkbox" id="reduced" '+(db.opts.reduced?'checked':'')+'></label><label class="setting">Texto maior<input type="checkbox" id="big" '+(db.opts.big?'checked':'')+'></label><p class="muted">Espaço ou → avança a leitura. ← volta. As teclas de 1 a 4 escolhem uma resposta. Esc fecha esta janela.</p>'+bt('about','Sobre a obra','info','quiet'))}
+function about(){
+ openPanel('A Sétima Voz','<p class="kicker">Crônicas de Alexandria</p><p>Em Santos, em 2149, uma técnica recebe a ligação de um bairro submerso. Até a maré cheia, Lia terá que encontrar a voz que o Deus Arquiteto mandou desligar.</p><p>Seis capítulos, três sintonias e quatro desfechos. Toque no texto para avançar. As escolhas abrem possibilidades na decisão final. Você pode voltar, rever o histórico ou guardar uma partida.</p><h3>As origens da história</h3><p>A Casa do Remanso é um terreiro fictício. Os pontos cantados e a transmissão oral inspiram a relação de Lia com a avó. Cada casa tem seus próprios fundamentos. O jogo deixa os cantos na comunidade e usa uma trilha instrumental original.</p><p>O programa Vassago recebeu o nome do terceiro espírito da Ars Goetia, ligado à busca do que se perdeu. O Deus Arquiteto, Rua e as tecnologias de Alexandria pertencem à ficção. Os guias da Umbanda e os espíritos da Goétia têm tradições distintas.</p><h3>Leituras</h3><p><a href="https://periodicos.ifg.edu.br/sicti/article/view/2962" target="_blank" rel="noopener">IFG · Ancestralidade textual e pontos de Umbanda</a><br><a href="https://www.esotericarchives.com/solomon/goetia.htm" target="_blank" rel="noopener">Joseph H. Peterson · Lemegeton, Goetia</a></p><p class="muted">Uma obra original criada com Matheus. Roteiro, programação e ilustrações com auxílio de IA. Efeitos e música gerados no navegador.</p>')}
+function ask(text,action){openPanel('Confirmar', '<p>'+text+'</p>'+bt(action,'Confirmar','','cta')+bt('close','Cancelar','','slim'))}
+function run(action){
+ let [a,value]=action.split(':'),i=Number(value);
+ switch(a){
+ case 'start':if(g&&!final())ask('Começar do início substitui a partida automática. O marcador e o acervo serão mantidos.','reset');else reset();break;
+ case 'reset':modal.close();reset();break;
+ case 'title':modal.close();title();break;
+ case 'resume':modal.close();go();break;
+ case 'advance':advance();break;
+ case 'again':case 'undo':undo();break;
+ case 'pick':choose(i);break;
+ case 'listen':if(selected>=0)choose(selected);break;
+ case 'tune':$('freq').value=page().tune.targets[i];dial();break;
+ case 'auto':if(auto)stopAuto();else{auto=true;go()}break;
+ case 'atlas':atlas(homeMode?'arte':'notas');break;
+ case 'tab':atlas(value);break;
+ case 'view':case 'art':view(i,a==='art');break;
+ case 'log':log();break;
+ case 'about':about();break;
+ case 'prefs':prefs();break;
+ case 'saves':saves();break;
+ case 'bookmark':if(db.slot)ask('Substituir o marcador anterior pela partida atual?','write');else run('write');break;
+ case 'write':db.slot=structuredClone(g);save();modal.close();toast(disk?'Marcador guardado':'Marcador guardado nesta sessão');break;
+ case 'restore':if(g)ask('Carregar o marcador substitui a partida automática.','load');else run('load');break;
+ case 'load':g=structuredClone(db.slot);modal.close();go();break;
+ case 'audio':toggleAudio();break;
+ case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Tela cheia indisponível neste navegador'));break;
+ case 'close':modal.close();break;
+ }}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(b){if(!b.disabled)run(b.dataset.do);return}
+ if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+ else if(!modal.open&&!homeMode&&screenEl.contains(e.target)&&!e.target.closest('.options,.radio'))advance()
+})
+document.addEventListener('input',e=>{let t=e.target;if(t.id==='freq'){dial();return}if(t.id==='volume'){db.opts.vol=+t.value;if(gain)gain.gain.setTargetAtTime(db.opts.vol/130,actx.currentTime,.04)}
+ if(['reduced','big'].includes(t.id)){db.opts[t.id]=t.checked;motion();if(t.id==='reduced')resize()}save()})
+document.addEventListener('keydown',e=>{
+ if(modal.open||homeMode||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
+ if([' ','ArrowRight'].includes(e.key)){e.preventDefault();advance()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();undo()}
+ else if(picking()&&/^[1-4]$/.test(e.key)){let i=+e.key-1;if(page().tune){if(i<2)run('tune:'+i)}else choose(i)}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();if(sound)document.hidden?actx.suspend():actx.resume()})
+function chime(f,len=.7,level=.09,delay=0){
+ if(!sound)return;const t=actx.currentTime+delay;
+ for(let [harm,amp] of [[1,level],[2.004,level*.18],[3.01,level*.055]]){
+ let o=actx.createOscillator(),v=actx.createGain();o.frequency.value=f*harm;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(amp,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+ o.connect(v).connect(gain);o.start(t);o.stop(t+len+.1)}
+}
+function music(){
+ if(!sound||document.hidden)return;
+ const chords=[[146.83,220,277.18,329.63,440,554.36],[110,164.81,246.94,329.63,415.3,493.88],[123.47,185,293.66,369.99,440,587.32],[98,146.83,220,293.66,369.99,440]];
+ const chord=chords[(Math.floor(beat/8)+Math.floor(frame/5))%4];
+ if(beat%8===0){chime(chord[0],9,.095);chime(chord[1],7,.05,.48)}
+ if(beat%4!==3)chime(chord[[2,3,4,3,5,4,2,4][beat%8]]*(Math.random()>.78?2:1),3.8,.054);
+ beat++
+}
+async function toggleAudio(){
+ try{
+ if(!actx){
+ actx=new AudioContext();gain=actx.createGain();gain.gain.value=db.opts.vol/130;gain.connect(actx.destination);
+ const buf=actx.createBuffer(1,actx.sampleRate*6,actx.sampleRate),d=buf.getChannelData(0);let a=0;
+ for(let i=0;i<d.length;i++){a=(a+.026*(Math.random()*2-1))*.988;d[i]=a*(.12+.09*Math.sin(i*2*Math.PI/d.length))}
+ let ocean=actx.createBufferSource();ocean.buffer=buf;ocean.loop=true;ocean.connect(gain);ocean.start();setInterval(music,1100)}
+ if(sound){await actx.suspend();sound=false}else{await actx.resume();sound=true;music()}soundIcon()
+ }catch{toast('Áudio indisponível neste dispositivo')}
+}
+function soundIcon(){let b=$('audio');b.innerHTML=icon(sound?'audio':'mute');b.title=sound?'Desativar som':'Ativar som';b.setAttribute('aria-label',b.title);b.classList.toggle('on',sound)}
+const ctx=$('fx').getContext('2d');let W,H,raf,lastTime=0;
+const sparks=Array.from({length:155},(_,j)=>({x:Math.random(),y:Math.random(),speed:.25+Math.random(),r:.5+Math.random()*1.65,phi:j*7.25}));
+function resize(){
+ cancelAnimationFrame(raf);W=innerWidth;H=innerHeight;const ratio=Math.min(1.6,devicePixelRatio||1);
+ $('fx').width=W*ratio;$('fx').height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(!db.opts.reduced)raf=requestAnimationFrame(draw)
+}
+function draw(ms){
+ raf=requestAnimationFrame(draw);if(ms-lastTime<32)return;lastTime=ms;let t=ms*.001;
+ ctx.clearRect(0,0,W,H);let rain=[13,19,20,24].includes(frame),sea=frame>=14&&frame<=17,cosmos=[4,21,22,28].includes(frame);
+ const height=W<=H?(frame===0?H*.67:Math.min(H*.59,W*.58+H*.08)):H;
+ if(cosmos){ctx.save();ctx.translate(W*.5,height*.37);ctx.rotate(t*.022);ctx.strokeStyle='#ffdb893a';ctx.lineWidth=.85;for(let k=0;k<3;k++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.ellipse(0,0,W*.39,W*.077,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}
+ for(let j=0;j<(rain?155:sea?65:cosmos?90:43);j++){
+ const p=sparks[j];let x=((p.x*W+t*p.speed*(rain?-44:10)+W*100)%W),y=(p.y*height+t*p.speed*(rain?553:-14)+height*1000)%height;
+ ctx.globalAlpha=(.48+.26*Math.sin(p.phi+t*1.4))*Math.min(1,(height-y)/70,y/42);
+ if(rain){ctx.strokeStyle='#9ed7de80';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+18*p.speed);ctx.stroke()}
+ else if(sea){ctx.strokeStyle='#b6fcfcb0';ctx.beginPath();ctx.arc(x+Math.sin(t+p.phi)*12,y,p.r*1.7,0,Math.PI*2);ctx.stroke()}
+ else if(frame===0&&j%6===0){ctx.save();ctx.translate(x,y);ctx.rotate(p.phi+t*.65);ctx.fillStyle='#f3552b';ctx.beginPath();ctx.ellipse(0,0,p.r*4,p.r*1.2,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+ else{ctx.fillStyle='#ffd78e';ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffc55d38';ctx.beginPath();ctx.arc(x,y,p.r*2.6,0,Math.PI*2);ctx.fill()}
+ }ctx.globalAlpha=1
+}
+$('prefs').innerHTML=icon('prefs');$('full').innerHTML=icon('full');if(!document.fullscreenEnabled)$('full').remove();
+soundIcon();motion();title();resize();window.addEventListener('resize',resize);
+</script>
+</body></html>
